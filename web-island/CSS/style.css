@@ -1,0 +1,696 @@
+/* =====================================================
+   style.css : feuille de style unique du site Web Island
+   Sommaire
+   1. Base (police, body, titres, images, liens)
+   2. Navigation
+   3. Page d'accueil (cartes postales, grotte)
+   4. Page carte (map.html)
+   5. Page "Our page" (cartes d'anecdotes)
+   6. Pages d'anecdotes (statues, cascade, grotte...)
+   7. Pied de page
+   8. Petits écrans
+   ===================================================== */
+
+
+/* ---------- 1. Base ---------- */
+
+/* Police pirate. Le chemin part de CE fichier (CSS/), donc on remonte d'un niveau. */
+@font-face {
+  font-family: "Pirates";
+  src: url("../RESSOURCES/FONTS/Pirates.ttf");
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #222222;
+  background-color: #e8d5b0;
+  background-image: url("../RESSOURCES/PICTURES/BACKGROUNDS/old_paper_background.jpg");
+  background-size: cover;
+  text-align: center;
+}
+
+h1,
+h2 {
+  font-family: "Pirates", Georgia, serif;
+  text-shadow: 2px 2px 2px white, -2px -2px 2px white;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a:focus-visible {
+  outline: 3px solid #ffd966;
+  outline-offset: 2px;
+}
+
+
+/* ---------- 2. Navigation ---------- */
+
+nav ul {
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  background-color: #3b2a1a;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+nav a {
+  display: block;
+  padding: 8px 16px;
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: #5c422a;
+  border-radius: 4px;
+}
+
+nav .current {
+  background-color: #8b5a2b;
+  border-radius: 4px;
+}
+
+
+/* ---------- 3. Page d'accueil ---------- */
+
+.postcards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.postcard {
+  flex: 1 1 280px;
+  max-width: 400px;
+  margin: 10px;
+  padding: 10px;
+  border: 1px dotted #000000;
+  border-radius: 5px;
+}
+
+.tree {
+  background-image: linear-gradient(moccasin, white);
+}
+
+.dolls {
+  background-image: linear-gradient(mediumseagreen, white);
+}
+
+.waterfall {
+  background-image: linear-gradient(royalblue, white);
+}
+
+.cave-link img {
+  opacity: 0.6;
+  transition: opacity 0.5s linear;
+}
+
+.cave-link:hover img {
+  opacity: 1;
+}
+
+
+/* ---------- 4. Page carte (map.html) ---------- */
+
+.map-page {
+  color: white;
+  background-color: #2b1d12;
+  background-image: url("../RESSOURCES/PICTURES/BACKGROUNDS/cave_background.png");
+}
+
+.map-page h1,
+.map-page h2 {
+  text-shadow: 2px 2px 4px black;
+}
+
+.map-page a {
+  color: #ffd966;
+}
+
+/* La carte peut défiler sur le côté sur un petit écran */
+.map-area {
+  overflow-x: auto;
+  padding: 50px 0;
+}
+
+.map {
+  margin: 0 auto;
+  border-collapse: collapse;
+  border: 6px double gold;
+  box-shadow: 0 0 45px 20px goldenrod;
+}
+
+.map td {
+  padding: 0;
+}
+
+.map img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  max-width: none;
+}
+
+.red-line {
+  color: #ff5c5c;
+}
+
+.route {
+  max-width: 600px;
+  margin: 16px auto;
+  padding: 16px 32px;
+  text-align: left;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 6px;
+}
+
+.log {
+  margin: 20px auto;
+  border-collapse: collapse;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.log caption {
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.log th,
+.log td {
+  padding: 8px 12px;
+  border: 1px solid #ffd966;
+}
+
+.log th {
+  background-color: #3b2a1a;
+}
+
+
+/* ---------- 5. Page "Our page" ---------- */
+
+/* 7 cartes : 3 + 3 + 1. justify-content: center centre la dernière carte seule. */
+.anecdotes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 20px;
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  counter-reset: step;
+}
+
+.anecdote-card {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 1 calc((100% - 40px) / 3);
+  padding: 16px;
+  background-color: #fff8ec;
+  border: 1px dotted #000000;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.anecdote-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Pastille numérotée automatique (1 à 7), sans rien écrire dans le HTML */
+.anecdote-card::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background-color: #8b5a2b;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.anecdote-card h2 {
+  margin: 8px 0 12px;
+  font-size: 26px;
+}
+
+.anecdote-card img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.anecdote-card p {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+.anecdote-link img {
+  opacity: 0.8;
+  transition: opacity 0.5s linear;
+}
+
+.anecdote-link:hover img {
+  opacity: 1;
+}
+
+/* Cartes pas encore prêtes */
+.coming-soon {
+  border-style: dashed;
+}
+
+.coming-soon:hover {
+  transform: none;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  font-size: 64px;
+  color: #8b5a2b;
+  background-color: rgba(139, 90, 43, 0.12);
+  border-radius: 6px;
+}
+
+
+/* ---------- 6. Pages d'anecdotes ---------- */
+
+.subtitle,
+.cave-lead {
+  display: inline-block;
+  margin: 0 16px 20px;
+  padding: 8px 20px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+}
+
+/* Carte principale (statues, cascade) */
+.story-card,
+.cave-main {
+  box-sizing: border-box;
+  width: 92%;
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 24px 32px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.story-card section,
+.cave-main section {
+  margin-bottom: 28px;
+}
+
+.story-card img,
+.cave-main img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+/* Faits clés */
+.key-facts,
+.cave-facts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key-facts li,
+.cave-facts li {
+  padding: 10px 0;
+  border-bottom: 1px solid #8b5a2b;
+}
+
+/* Histoire */
+.story-text p {
+  margin: 12px 0;
+}
+
+/* Frise chronologique */
+.timeline,
+.cave-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+.timeline caption,
+.cave-table caption {
+  padding: 8px;
+  font-weight: bold;
+}
+
+.timeline th,
+.timeline td,
+.cave-table th,
+.cave-table td {
+  padding: 10px 14px;
+  border: 1px solid #3b2a1a;
+  text-align: left;
+}
+
+.timeline th,
+.cave-table th {
+  background-color: #3b2a1a;
+  color: white;
+}
+
+/* Leçons */
+.lessons,
+.cave-main ol {
+  padding-left: 24px;
+}
+
+.lessons li,
+.cave-main ol li {
+  margin-bottom: 8px;
+}
+
+/* Bouton de retour */
+.card-back,
+.cave-back {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.card-back a,
+.cave-back a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #3b2a1a;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.card-back a:hover,
+.cave-back a:hover {
+  background-color: #8b5a2b;
+}
+
+
+/* ---------- 6b. Page du trésor (treasure_chest.html) ---------- */
+
+.treasure-page header > p {
+  display: inline-block;
+  margin: 0 16px 20px;
+  padding: 8px 20px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+}
+
+.treasure-page main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.treasure-summary,
+.anecdote-story,
+.relics-gallery,
+.inventory-section {
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 24px 32px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.treasure-summary h2,
+.anecdote-story h2,
+.relics-gallery h2,
+.inventory-section h2 {
+  text-align: center;
+}
+
+.treasure-summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.treasure-summary li {
+  padding: 10px 0;
+  border-bottom: 1px solid #8b5a2b;
+}
+
+.story-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.story-content img {
+  flex: 1 1 260px;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.story-content .story-text {
+  flex: 2 1 280px;
+}
+
+.relic-card {
+  background-image: linear-gradient(moccasin, white);
+  text-align: center;
+}
+
+.relic-card h3 {
+  font-family: "Pirates", Georgia, serif;
+  font-size: 24px;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 10px 14px;
+  border: 1px solid #3b2a1a;
+  text-align: left;
+}
+
+.inventory-table th {
+  background-color: #3b2a1a;
+  color: white;
+}
+
+
+/* ---------- 6c. Page liste des choses à prendre (packing-list.html) ---------- */
+
+.packing-page {
+  background-color: #1f5c53;
+  background-image: linear-gradient(180deg, #1b4d46 0%, #2d7a6e 50%, #c8a97e 100%);
+  background-attachment: fixed;
+  color: #1a2421;
+}
+
+.packing-page header h1,
+.packing-page header p {
+  color: #ffffff;
+  text-shadow: 2px 2px 4px #0e2925;
+}
+
+.packing-page main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.gear-intro,
+.card-block {
+  background-color: #fdfbf7;
+  border: 3px solid #163d37;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.card-block ul,
+.card-block ol {
+  text-align: left;
+  padding-left: 24px;
+}
+
+.card-block li {
+  margin-bottom: 8px;
+}
+
+.gear-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.gear-table th,
+.gear-table td {
+  padding: 10px 8px;
+  border: 1px solid #1f5c53;
+  text-align: left;
+}
+
+.gear-table th {
+  background-color: #1f5c53;
+  color: #ffffff;
+}
+/* ---------- Lake anecdote page ( in a hurry) ---------- */
+.lake-lead {
+  display: inline-block;
+  margin: 0 16px 16px;
+  padding: 8px 16px;
+  font-size: 20px;
+  background-color: #fff8ec;
+  border-radius: 8px;
+}
+
+.lake-main {
+  box-sizing: border-box;
+  width: 92%;
+  max-width: 700px;
+  margin: 16px auto;
+  padding: 16px;
+  background-color: #fff8ec;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.lake-main section {
+  margin-bottom: 28px;
+}
+
+.lake-main img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.lake-facts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lake-facts li {
+  padding: 10px 0;
+  font-size: 22px;
+  border-bottom: 1px solid #8b5a2b;
+}
+
+.lake-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lake-table caption {
+  padding: 8px;
+  font-weight: bold;
+}
+
+.lake-table th,
+.lake-table td {
+  padding: 8px 12px;
+  border: 1px solid #3b2a1a;
+  text-align: left;
+}
+
+.lake-table th {
+  background-color: #3b2a1a;
+  color: white;
+}
+
+.lake-main ol {
+  padding-left: 24px;
+}
+
+.lake-main ol li {
+  margin-bottom: 8px;
+}
+
+.lake-back {
+  text-align: center;
+  font-size: 20px;
+}
+
+/* ---------- 7. Pied de page ---------- */
+
+footer {
+  padding: 16px;
+  font-size: 16px;
+}
+
+footer a {
+  color: #3b2a1a;
+}
+
+.map-page footer a {
+  color: #ffd966;
+}
+
+
+/* ---------- 8. Petits écrans ---------- */
+
+/* Tablette : 2 cartes par ligne (la dernière reste centrée) */
+@media (max-width: 900px) {
+  .anecdote-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .story-card,
+  .cave-main,
+  .treasure-summary,
+  .anecdote-story,
+  .relics-gallery,
+  .inventory-section {
+    padding: 16px;
+  }
+
+  /* Téléphone : 1 carte par ligne */
+  .anecdote-card {
+    flex-basis: 100%;
+  }
+}
